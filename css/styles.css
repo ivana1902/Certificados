@@ -1,0 +1,443 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #fef7f9;
+    --surface: #ffffff;
+    --primary: #8b5cf6;
+    --primary-light: #a78bfa;
+    --accent: #ec4899;
+    --accent-light: #f9a8d4;
+    --text: #4c1d95;
+    --text-light: #7c3aed;
+    --muted: #a855f7;
+    --border: #e9d5ff;
+    --border-dark: #d8b4fe;
+    --shadow: rgba(139, 92, 246, 0.1);
+    --shadow-dark: rgba(139, 92, 246, 0.15);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fef7f9 0%, #f3e8ff 50%, #fce7f3 100%);
+    font-family: 'Times New Roman', 'Georgia', serif;
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.app {
+    width: min(1100px, calc(100% - 48px));
+    margin: 40px auto;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 48px;
+    padding: 32px;
+    background: var(--surface);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px var(--shadow);
+}
+
+.badge {
+    display: inline-flex;
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    color: var(--primary);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+.app-header h1 {
+    margin: 0 0 16px;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+}
+
+.app-header p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+.form-section,
+.certificate-section {
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 25px var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.form-section h2,
+.certificate-section h2 {
+    margin: 0 0 32px;
+    color: var(--primary);
+    font-size: 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: -0.01em;
+}
+
+.certificate-form {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.field span {
+    font-weight: 600;
+    color: var(--primary);
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+}
+
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.form-actions {
+    text-align: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.btn {
+    border: none;
+    border-radius: 8px;
+    padding: 16px 32px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.btn-secondary {
+    background: var(--accent);
+    color: var(--primary);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--shadow-dark);
+}
+
+.certificate {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.certificate-border {
+    border: 4px solid var(--primary);
+    border-radius: 20px;
+    padding: 40px;
+    position: relative;
+    background: white;
+    box-shadow: 0 15px 35px var(--shadow);
+}
+
+.certificate-border::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 2px solid var(--accent);
+    border-radius: 22px;
+    z-index: -1;
+}
+
+.certificate-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-placeholder {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 20px var(--shadow);
+    padding: 12px;
+}
+
+.logo-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.institution-name {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.certificate-body {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.certificate-title h1 {
+    margin: 0 0 30px;
+    font-size: 2.5rem;
+    color: var(--primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 4px var(--shadow);
+}
+
+.certificate-content {
+    margin-bottom: 40px;
+}
+
+.certificate-text {
+    margin: 12px 0;
+    font-size: 1.1rem;
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.student-name,
+.course-name {
+    margin: 16px 0;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.certificate-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 2px solid var(--border);
+}
+
+.signature-section {
+    flex: 1;
+    text-align: center;
+}
+
+.signature-line {
+    width: 200px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto 8px;
+    border-radius: 1px;
+}
+
+.signature-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.date-section {
+    flex: 1;
+    text-align: center;
+}
+
+.date-label {
+    margin: 0 0 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.date-value {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text);
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .app {
+        margin: 20px auto;
+    }
+
+    .app-header {
+        padding: 24px;
+        margin-bottom: 32px;
+    }
+
+    .app-header h1 {
+        font-size: clamp(2rem, 5vw, 2.5rem);
+    }
+
+    .form-section,
+    .certificate-section {
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .certificate-border {
+        padding: 24px;
+    }
+
+    .certificate-title h1 {
+        font-size: 2rem;
+    }
+
+    .certificate-footer {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+}
+
+.issue-date {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pink-dark);
+}
+
+.certificate-actions {
+    text-align: center;
+    margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+    .app {
+        margin: 16px;
+    }
+
+    .form-section,
+    .certificate-section {
+        padding: 20px;
+    }
+
+    .certificate {
+        padding: 20px;
+    }
+
+    .certificate-border {
+        padding: 20px;
+    }
+
+    .certificate-title h1 {
+        font-size: 2rem;
+    }
+
+    .certificate-footer {
+        flex-direction: column;
+        gap: 30px;
+        text-align: center;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #certificate,
+    #certificate * {
+        visibility: visible;
+    }
+
+    #certificate {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 20px;
+        margin: 0;
+        box-shadow: none;
+        background: white;
+    }
+
+    .btn,
+    .certificate-actions,
+    .app-header,
+    .form-section {
+        display: none !important;
+    }
+}

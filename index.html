@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Certificados</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app-header">
+            <div>
+                <span class="badge">Certificados Profesionales</span>
+                <h1>Generador de Certificados</h1>
+                <p>Crea certificados personalizados con diseño elegante, listos para impresión y exportación a PDF.</p>
+            </div>
+        </header>
+
+        <section class="form-section">
+            <h2>Información del certificado</h2>
+            <form id="certificate-form" class="certificate-form" novalidate>
+                <div class="form-grid">
+                    <label class="field">
+                        <span>Nombre completo</span>
+                        <input type="text" id="student-name" required placeholder="Ej. María González">
+                    </label>
+                    <label class="field">
+                        <span>Curso completado</span>
+                        <input type="text" id="course-name" required placeholder="Ej. Desarrollo Web Avanzado">
+                    </label>
+                    <label class="field">
+                        <span>Fecha de emisión</span>
+                        <input type="date" id="issue-date" required>
+                    </label>
+                    <label class="field">
+                        <span>Director académico</span>
+                        <input type="text" id="director-name" required placeholder="Ej. Dr. Juan Pérez">
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" id="generate-certificate">Generar certificado</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="certificate-section" id="certificate-section" style="display: none;">
+            <h2>Vista previa del certificado</h2>
+            <div id="certificate" class="certificate">
+                <div class="certificate-border">
+                    <div class="certificate-header">
+                        <div class="logo-section">
+                            <div class="logo-placeholder">
+                                <span>🏆</span>
+                            </div>
+                            <h2 class="institution-name">Instituto de Formación Profesional</h2>
+                        </div>
+                    </div>
+
+                    <div class="certificate-body">
+                        <div class="certificate-title">
+                            <h1>Certificado de Finalización</h1>
+                        </div>
+
+                        <div class="certificate-content">
+                            <p class="certificate-text">
+                                Se certifica que
+                            </p>
+                            <p class="student-name" id="cert-student-name">
+                                [Nombre del estudiante]
+                            </p>
+                            <p class="certificate-text">
+                                ha completado satisfactoriamente el curso de
+                            </p>
+                            <p class="course-name" id="cert-course-name">
+                                [Nombre del curso]
+                            </p>
+                            <p class="certificate-text">
+                                con dedicación y excelencia académica.
+                            </p>
+                        </div>
+
+                        <div class="certificate-footer">
+                            <div class="signature-section">
+                                <div class="signature-line"></div>
+                                <p class="signature-text" id="cert-director-name">Director Académico</p>
+                            </div>
+                            <div class="date-section">
+                                <p class="date-label">Fecha de emisión</p>
+                                <p class="issue-date" id="cert-issue-date">[Fecha]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="certificate-actions">
+                <button class="btn btn-secondary" id="print-certificate">Imprimir certificado</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
